@@ -33,6 +33,8 @@ for (const entry of data.posts) {
   }
 }
 
+if (handle === null) throw new Error("POSTS.json named no account");
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "POSTS.json"), raw);
-console.log(`ok: ${data.posts.length} post(s) from @${handle ?? "unknown"} validated`);
+console.log(`ok: ${data.posts.length} post(s) from @${handle} validated, ids ${[...seenIds].join(", ")}`);
